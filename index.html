@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  
+  <title>Marc Rohann M. Ching | Software Developer & Computer Engineer</title>
+  <meta name="description" content="Portfolio of Marc Rohann M. Ching - Computer Engineering student at PUP Manila specializing in Full-Stack Software Development, Cybersecurity, and Networking. Cisco CCNA Certified.">
+  <meta name="keywords" content="Marc Rohann Ching, Software Developer, Computer Engineer, Laravel, React, Python, CCNA, Portfolio">
+  <meta name="author" content="Marc Rohann M. Ching">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Marc Rohann M. Ching | Portfolio">
+  <meta property="og:description" content="Computer Engineering student specializing in Full-Stack Software Development, Cybersecurity & Networking.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rawrhann.github.io/portfolio/">
+  <meta property="og:image" content="assets/images/profile.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/profile.png">
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       Navigation Bar
+       ========================================================================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-bracket">&lt;</span>
+        <span class="brand-text">MRC</span>
+        <span class="brand-bracket">/&gt;</span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#certifications" class="nav-link">Certifications</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+          <i class="fas fa-sun"></i>
+        </button>
+        <a href="assets/resume.pdf" target="_blank" class="btn-resume">
+          <i class="fas fa-file-arrow-down"></i>
+          <span>Resume</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================================
+         Hero Section
+         ========================================================================= -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge-status">
+            <span class="pulse-dot"></span>
+            <span>Available for Opportunities</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text">Marc Rohann Ching</span>
+          </h1>
+
+          <div class="hero-subtitle">
+            <span id="typewriter-text"></span>
+            <span class="typed-cursor"></span>
+          </div>
+
+          <p class="hero-desc">
+            Computer Engineering student at the <strong>Polytechnic University of the Philippines</strong> with a strong focus on <strong>full-stack software engineering</strong> and <strong>network infrastructure</strong>. Cisco CCNA Certified with completed internships in Laravel backend development and enterprise cybersecurity.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn-primary">
+              <span>View Projects</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="#contact" class="btn-secondary">
+              <i class="fas fa-envelope"></i>
+              <span>Get in Touch</span>
+            </a>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://github.com/Rawrhann" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="GitHub">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/marc-rohann-ching-962973167/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="mailto:rohannching19@gmail.com" class="social-icon-btn" title="Email Me">
+              <i class="fas fa-at"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-avatar-wrapper">
+          <div class="avatar-frame">
+            <img src="assets/images/profile.png" alt="Marc Rohann M. Ching" class="avatar-img">
+          </div>
+          <div class="floating-badge badge-top-right">
+            <i class="fas fa-certificate" style="color: #06b6d4;"></i>
+            <span>CCNA Certified</span>
+          </div>
+          <div class="floating-badge badge-bottom-left">
+            <i class="fas fa-award" style="color: #f59e0b;"></i>
+            <span>President's Lister</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         About Section
+         ========================================================================= -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">01. Overview</span>
+          <h2 class="section-title">About Me</h2>
+          <p class="section-desc">Bridging software development and network systems engineering with a dedication to robust, scalable solutions.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <h3 style="font-size: 1.5rem; font-weight: 700;">Who I Am</h3>
+            <p>
+              I am a Computer Engineering student specializing in software development. With a strong foundation in both software architectures and hardware systems, I build web applications, design backend APIs, and configure network environments.
+            </p>
+            <p>
+              Currently pursuing my <strong>Bachelor of Science in Computer Engineering</strong> at PUP Sta. Mesa, Manila, where I maintained <strong>President's Lister</strong> standing throughout my 1st and 2nd academic years. Prior to college, I graduated with <strong>High Honors</strong> and as a Dean's Lister in STEM from the Higher School ng UMAK (HSU).
+            </p>
+            <p>
+              I am passionate about problem-solving, clean code design, cloud security, and building intuitive digital tools that solve real problems.
+            </p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-number">2+</span>
+              <span class="stat-label">Internships Completed</span>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">Software Dev & Cybersecurity</p>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">1.00</span>
+              <span class="stat-label">Top Academic Standing</span>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">PUP President's Lister (1.00-1.50 GWA)</p>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">CCNA</span>
+              <span class="stat-label">Cisco Certified</span>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">Introduction to Networks (ITN)</p>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">550+</span>
+              <span class="stat-label">Practicum Hours</span>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">Industry Experience Rendered</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         Experience Section
+         ========================================================================= -->
+    <section class="experience" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">02. Career Path</span>
+          <h2 class="section-title">Industry Experience</h2>
+          <p class="section-desc">Hands-on on-the-job training in software engineering and enterprise infrastructure.</p>
+        </div>
+
+        <div class="timeline">
+          <!-- Experience 1: CliqueHa -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-role">Software Development Intern</h3>
+                  <div class="timeline-company">
+                    <i class="fas fa-building"></i>
+                    <span>CliqueHa Information Services OPC</span>
+                  </div>
+                </div>
+                <div class="timeline-meta">
+                  <i class="far fa-calendar-alt"></i>
+                  <span>July 2026 – August 2026</span>
+                </div>
+              </div>
+
+              <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.75rem;">
+                <i class="fas fa-location-dot"></i> Quezon City & Makati City, Philippines • 253 Hours Completed
+              </p>
+
+              <ul class="timeline-bullets">
+                <li>Developed robust backend models, database migrations, and Eloquent ORM relationships using Laravel 12 framework.</li>
+                <li>Engineered authentication systems, role-based access control (RBAC), and interactive Kanban task management modules.</li>
+                <li>Configured containerized development environments utilizing Docker and Windows Subsystem for Linux (WSL).</li>
+                <li>Implemented automated end-to-end testing with Playwright to verify workflow integrity and ensure regression-free releases.</li>
+              </ul>
+
+              <div class="tag-cloud">
+                <span class="tag">Laravel 12</span>
+                <span class="tag">PHP</span>
+                <span class="tag">Docker</span>
+                <span class="tag">WSL</span>
+                <span class="tag">Playwright</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">REST APIs</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience 2: Goldilocks -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-role">Cybersecurity & Networking Intern</h3>
+                  <div class="timeline-company">
+                    <i class="fas fa-building"></i>
+                    <span>Goldilocks Bakeshop Inc.</span>
+                  </div>
+                </div>
+                <div class="timeline-meta">
+                  <i class="far fa-calendar-alt"></i>
+                  <span>July 2025 – September 2025</span>
+                </div>
+              </div>
+
+              <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.75rem;">
+                <i class="fas fa-location-dot"></i> Greenfield Tower, Mandaluyong City • 300 Hours Completed
+              </p>
+
+              <ul class="timeline-bullets">
+                <li>Configured and rolled out Aruba Onboard network authentication across corporate laptops and food plant user devices.</li>
+                <li>Monitored multi-site network health, access points, and traffic using Aruba Central cloud management.</li>
+                <li>Assisted in AWS cloud vulnerability remediation and security posture monitoring through AWS Security Hub and Qualys.</li>
+                <li>Investigated security event alerts and generated comprehensive incident reports for Extended Detection and Response (XDR) tickets.</li>
+              </ul>
+
+              <div class="tag-cloud">
+                <span class="tag">Aruba Central</span>
+                <span class="tag">Aruba Onboard</span>
+                <span class="tag">AWS Security Hub</span>
+                <span class="tag">Qualys</span>
+                <span class="tag">Palo Alto Networks</span>
+                <span class="tag">XDR Incident Analysis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         Skills Section
+         ========================================================================= -->
+    <section class="skills" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">03. Toolkit</span>
+          <h2 class="section-title">Technical Skills</h2>
+          <p class="section-desc">Technologies, frameworks, and methodologies I leverage to design and build systems.</p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Category 1 -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon"><i class="fas fa-code"></i></div>
+              <h3 class="skill-cat-title">Languages</h3>
+            </div>
+            <div class="skill-items">
+              <span class="skill-badge"><i class="fab fa-python"></i> Python</span>
+              <span class="skill-badge"><i class="fab fa-js"></i> JavaScript</span>
+              <span class="skill-badge"><i class="fab fa-php"></i> PHP</span>
+              <span class="skill-badge"><i class="fab fa-html5"></i> HTML5</span>
+              <span class="skill-badge"><i class="fab fa-css3-alt"></i> CSS3</span>
+              <span class="skill-badge"><i class="fas fa-database"></i> SQL</span>
+              <span class="skill-badge"><i class="fas fa-microchip"></i> C++</span>
+            </div>
+          </div>
+
+          <!-- Category 2 -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon"><i class="fas fa-cubes"></i></div>
+              <h3 class="skill-cat-title">Frameworks & Web</h3>
+            </div>
+            <div class="skill-items">
+              <span class="skill-badge"><i class="fab fa-laravel"></i> Laravel 12</span>
+              <span class="skill-badge"><i class="fab fa-react"></i> React</span>
+              <span class="skill-badge"><i class="fas fa-flask"></i> Flask</span>
+              <span class="skill-badge"><i class="fas fa-bolt"></i> Vite</span>
+              <span class="skill-badge"><i class="fab fa-bootstrap"></i> Bootstrap</span>
+              <span class="skill-badge"><i class="fas fa-wind"></i> Tailwind CSS</span>
+              <span class="skill-badge"><i class="fas fa-window-maximize"></i> CustomTkinter</span>
+            </div>
+          </div>
+
+          <!-- Category 3 -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon"><i class="fas fa-network-wired"></i></div>
+              <h3 class="skill-cat-title">Networking & Security</h3>
+            </div>
+            <div class="skill-items">
+              <span class="skill-badge"><i class="fas fa-shield-halved"></i> Cisco CCNA</span>
+              <span class="skill-badge"><i class="fas fa-wifi"></i> Aruba Central</span>
+              <span class="skill-badge"><i class="fab fa-aws"></i> AWS Security Hub</span>
+              <span class="skill-badge"><i class="fas fa-lock"></i> Qualys</span>
+              <span class="skill-badge"><i class="fas fa-server"></i> TCP/IP & Subnetting</span>
+              <span class="skill-badge"><i class="fas fa-ticket"></i> XDR Ticket Analysis</span>
+            </div>
+          </div>
+
+          <!-- Category 4 -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon"><i class="fas fa-toolbox"></i></div>
+              <h3 class="skill-cat-title">Tools & Platforms</h3>
+            </div>
+            <div class="skill-items">
+              <span class="skill-badge"><i class="fab fa-git-alt"></i> Git</span>
+              <span class="skill-badge"><i class="fab fa-github"></i> GitHub</span>
+              <span class="skill-badge"><i class="fab fa-docker"></i> Docker</span>
+              <span class="skill-badge"><i class="fab fa-linux"></i> WSL & Linux</span>
+              <span class="skill-badge"><i class="fas fa-vial-circle-check"></i> Playwright</span>
+              <span class="skill-badge"><i class="fas fa-database"></i> MySQL & MariaDB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         Projects Section
+         ========================================================================= -->
+    <section class="projects" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">04. Works</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-desc">A selection of applications, systems, and tools I have engineered.</p>
+        </div>
+
+        <div class="project-filters">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="web">Full-Stack & Web</button>
+          <button class="filter-btn" data-filter="software">Software & Apps</button>
+          <button class="filter-btn" data-filter="algorithms">DSA & Algorithms</button>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <div class="project-card" data-category="web">
+            <div class="project-banner">
+              <i class="fas fa-kanban project-banner-icon"></i>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Enterprise Task & Kanban System</h3>
+              <p class="project-desc">
+                Full-featured enterprise task and kanban project management web application. Features role-based access control, relational database architecture, Docker containerization, and automated Playwright test suites.
+              </p>
+              <div class="project-tags">
+                <span class="tag">Laravel 12</span>
+                <span class="tag">PHP</span>
+                <span class="tag">Docker</span>
+                <span class="tag">Playwright</span>
+                <span class="tag">MySQL</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/Rawrhann" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                  <i class="fab fa-github"></i> Source Code
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card" data-category="software">
+            <div class="project-banner">
+              <i class="fas fa-user-graduate project-banner-icon"></i>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Collaborative Curricular Activity Management</h3>
+              <p class="project-desc">
+                Desktop and backend application built to track and manage student co-curricular activities. Developed using CustomTkinter for a polished desktop interface, backed by Flask and Flask-SQLAlchemy (SQLite3) for persistent data storage.
+              </p>
+              <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Flask</span>
+                <span class="tag">SQLite3</span>
+                <span class="tag">CustomTkinter</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/Rawrhann" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                  <i class="fab fa-github"></i> Source Code
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="project-card" data-category="algorithms web">
+            <div class="project-banner">
+              <i class="fas fa-network-wired project-banner-icon"></i>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Interactive DSA Visualizer & Mini-Games</h3>
+              <p class="project-desc">
+                Interactive web application showcasing Data Structures and Algorithms visualizers alongside algorithmic minigames (Tic-Tac-Toe, Tower of Hanoi, Stack & Queue Garage Simulator, and Binary Search Tree traversals).
+              </p>
+              <div class="project-tags">
+                <span class="tag">React</span>
+                <span class="tag">Vite</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Algorithms</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/Rawrhann" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                  <i class="fab fa-github"></i> Source Code
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4 -->
+          <div class="project-card" data-category="software">
+            <div class="project-banner">
+              <i class="fas fa-microchip project-banner-icon"></i>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Arduino Heat & Gas Sensor Safety System</h3>
+              <p class="project-desc">
+                Investigatory hardware-software engineering project implementing sensor telemetry, threshold monitoring, and automated alerts for environmental heat and hazardous gas detection using microcontrollers.
+              </p>
+              <div class="project-tags">
+                <span class="tag">Arduino</span>
+                <span class="tag">C++</span>
+                <span class="tag">Sensors</span>
+                <span class="tag">Hardware</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/Rawrhann" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                  <i class="fab fa-github"></i> Documentation
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         Certifications & Honors
+         ========================================================================= -->
+    <section class="certifications" id="certifications">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">05. Recognition</span>
+          <h2 class="section-title">Certifications & Honors</h2>
+          <p class="section-desc">Formal accreditations, academic awards, and speaking engagements.</p>
+        </div>
+
+        <div class="cert-grid">
+          <div class="cert-card">
+            <div class="cert-badge-icon"><i class="fas fa-network-wired"></i></div>
+            <h3 class="cert-title">CCNA: Introduction to Networks</h3>
+            <p class="cert-issuer">Cisco Networking Academy / PUP Sta. Mesa College of Engineering</p>
+            <span class="cert-date">Issued: February 26, 2026</span>
+          </div>
+
+          <div class="cert-card">
+            <div class="cert-badge-icon"><i class="fas fa-medal"></i></div>
+            <h3 class="cert-title">Second Year President's Lister</h3>
+            <p class="cert-issuer">Polytechnic University of the Philippines (GWA 1.00–1.50)</p>
+            <span class="cert-date">Academic Year 2024–2025</span>
+          </div>
+
+          <div class="cert-card">
+            <div class="cert-badge-icon"><i class="fas fa-award"></i></div>
+            <h3 class="cert-title">First Year President's Lister</h3>
+            <p class="cert-issuer">Polytechnic University of the Philippines (GWA 1.00–1.50)</p>
+            <span class="cert-date">Academic Year 2023–2024</span>
+          </div>
+
+          <div class="cert-card">
+            <div class="cert-badge-icon"><i class="fas fa-chalkboard-user"></i></div>
+            <h3 class="cert-title">Bootcamp Speaker</h3>
+            <p class="cert-issuer">"Ready to Deploy: ICpEP SE – PUP Manila Skills Bootcamp"</p>
+            <span class="cert-date">Year: 2026</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         Contact Section
+         ========================================================================= -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">06. Connect</span>
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="section-desc">Have a question, collaboration idea, or opportunity? Feel free to reach out.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+              <div class="contact-details">
+                <h4>Email</h4>
+                <p>rohannching19@gmail.com</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+              <div class="contact-details">
+                <h4>Location</h4>
+                <p>Guadalupe Nuevo, Makati City, Philippines</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fab fa-linkedin-in"></i></div>
+              <div class="contact-details">
+                <h4>LinkedIn</h4>
+                <p><a href="https://www.linkedin.com/in/marc-rohann-ching-962973167/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-secondary);">marc-rohann-ching</a></p>
+              </div>
+            </div>
+
+            <div style="margin-top: 1rem;">
+              <button class="btn-secondary" id="copy-email-btn" style="width: 100%; justify-content: center;">
+                <i class="far fa-copy"></i>
+                <span>Copy Email Address</span>
+              </button>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <div class="form-group">
+              <label for="contact-name" class="form-label">Your Name</label>
+              <input type="text" id="contact-name" class="form-control" placeholder="e.g. John Doe" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-email" class="form-label">Your Email</label>
+              <input type="email" id="contact-email" class="form-control" placeholder="e.g. john@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-subject" class="form-label">Subject</label>
+              <input type="text" id="contact-subject" class="form-control" placeholder="e.g. Software Engineering Opportunity" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message" class="form-label">Message</label>
+              <textarea id="contact-message" class="form-control" placeholder="Your message here..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" style="justify-content: center; width: 100%;">
+              <i class="fas fa-paper-plane"></i>
+              <span>Send Message</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       Footer
+       ========================================================================= -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-text">
+        &copy; 2026 <strong>Marc Rohann M. Ching</strong>. All rights reserved.
+      </div>
+      <button class="btn-scroll-top" id="scroll-top-btn" aria-label="Scroll to top" title="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Custom Scripts -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
