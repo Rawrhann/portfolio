@@ -17,6 +17,7 @@ import {
 import { useReducedMotion } from "motion/react";
 import { HERO_ABILITIES, PROFILE, type HeroAbility } from "@/data/portfolio";
 import { Reveal } from "./MotionPrimitives";
+import type { TerrainId } from "./TerrainBackdrop";
 
 const ATTRIBUTES = [
   {
@@ -59,7 +60,7 @@ function AbilityIcon({ hotkey }: { hotkey: HeroAbility["hotkey"] }) {
   }
 }
 
-export function Hero() {
+export function Hero({ onNavigate }: { onNavigate: (id: TerrainId) => void }) {
   const prefersReducedMotion = useReducedMotion();
   const [roleIndex, setRoleIndex] = useState(0);
   const [selectedAbility, setSelectedAbility] = useState<HeroAbility>(HERO_ABILITIES[0]);
@@ -75,7 +76,7 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="reborn-backdrop relative border-b border-[var(--dota-border)] py-16 sm:py-24"
+      className="relative border-b border-[var(--dota-border)] py-16 sm:py-24"
     >
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
@@ -101,6 +102,10 @@ export function Hero() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate("projects");
+                }}
                 className="inline-flex items-center gap-2 rounded border border-[var(--dota-gold)]/75 bg-gradient-to-b from-[#d9a852] to-[#a9792b] px-5 py-2.5 text-sm font-semibold text-[#111317] shadow-md transition-opacity hover:opacity-90"
               >
                 <span>View Projects</span>
@@ -108,6 +113,10 @@ export function Hero() {
               </a>
               <a
                 href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate("contact");
+                }}
                 className="inline-flex items-center gap-2 rounded border border-[var(--dota-border)] bg-[var(--dota-stone)] px-5 py-2.5 text-sm font-medium text-[var(--dota-text)] transition-colors hover:border-[var(--dota-gold)]"
               >
                 <Mail className="h-4 w-4 text-[var(--dota-gold)]" />

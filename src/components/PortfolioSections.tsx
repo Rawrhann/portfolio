@@ -31,6 +31,7 @@ import {
   type SkillCategory,
 } from "@/data/portfolio";
 import { Reveal, StaggerGroup, StaggerItem } from "./MotionPrimitives";
+import type { TerrainId } from "./TerrainBackdrop";
 
 function SectionHeader({
   index,
@@ -565,9 +566,9 @@ export function ContactSection({ onNotify }: { onNotify: (msg: string) => void }
   );
 }
 
-export function StatusBarFooter() {
+export function StatusBarFooter({ onNavigate }: { onNavigate: (id: TerrainId) => void }) {
   return (
-    <footer className="border-t border-[var(--dota-border)] bg-[var(--dota-stone)]">
+    <footer className="border-t border-[var(--dota-border)] bg-[var(--dota-stone)]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 font-mono text-xs text-[var(--dota-muted)] sm:px-6">
         <div className="flex items-center gap-3">
           <span className="rounded border border-[var(--dota-gold)]/50 bg-[var(--dota-crimson)]/20 px-2 py-0.5 font-display text-[11px] font-semibold text-[var(--dota-gold)]">
@@ -580,6 +581,10 @@ export function StatusBarFooter() {
           <span className="hidden sm:inline">next.js · reborn hud</span>
           <a
             href="#hero"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate("hero");
+            }}
             aria-label="Scroll to top"
             className="inline-flex items-center gap-1 rounded border border-[var(--dota-border)] bg-[var(--dota-void)] px-2.5 py-1 text-[var(--dota-text)] transition-colors hover:border-[var(--dota-gold)] hover:text-[var(--dota-gold)]"
           >

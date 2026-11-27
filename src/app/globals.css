@@ -94,13 +94,34 @@
 .reborn-panel {
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--dota-slate) 92%, transparent) 0%,
-    var(--dota-stone) 100%
+    color-mix(in srgb, var(--dota-slate) 82%, transparent) 0%,
+    color-mix(in srgb, var(--dota-stone) 88%, transparent) 100%
   );
+  backdrop-filter: blur(10px);
   border: 1px solid var(--dota-border);
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--dota-gold) 18%, transparent),
     0 12px 30px -12px rgba(0, 0, 0, 0.55);
+}
+
+@keyframes terrain-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(-12px, -8px, 0) scale(1.04);
+  }
+}
+
+.terrain-drift {
+  animation: terrain-drift 22s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terrain-drift {
+    animation: none;
+  }
 }
 
 .reborn-bevel-gold {

@@ -3,30 +3,36 @@
 import { useState } from "react";
 import { FileDown, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
+import type { TerrainId } from "./TerrainBackdrop";
 
-const NAV_LINKS = [
-  { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
-  { href: "#certifications", label: "Certifications" },
-  { href: "#contact", label: "Contact" },
+const NAV_LINKS: { id: TerrainId; label: string }[] = [
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "projects", label: "Projects" },
+  { id: "certifications", label: "Certifications" },
+  { id: "contact", label: "Contact" },
 ];
 
 interface NavbarProps {
   theme: "dark" | "light";
   onToggleTheme: () => void;
   onOpenPalette: () => void;
+  onNavigate: (id: TerrainId) => void;
 }
 
-export function Navbar({ theme, onToggleTheme, onOpenPalette }: NavbarProps) {
+export function Navbar({ theme, onToggleTheme, onOpenPalette, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--dota-border)] bg-[var(--dota-void)]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[var(--dota-border)] bg-[var(--dota-void)]/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <a
           href="#hero"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate("hero");
+          }}
           className="flex items-center gap-2.5 text-sm font-semibold tracking-wide text-[var(--dota-text)]"
         >
           <span
@@ -41,8 +47,12 @@ export function Navbar({ theme, onToggleTheme, onOpenPalette }: NavbarProps) {
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((link) => (
             <a
-              key={link.href}
-              href={link.href}
+              key={link.id}
+              href={`#${link.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(link.id);
+              }}
               className="rounded px-3 py-1.5 text-xs font-medium tracking-wide text-[var(--dota-subtext)] transition-colors hover:bg-[var(--dota-slot)] hover:text-[var(--dota-gold)]"
             >
               {link.label}
@@ -103,9 +113,13 @@ export function Navbar({ theme, onToggleTheme, onOpenPalette }: NavbarProps) {
           <div className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
+                key={link.id}
+                href={`#${link.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMobileOpen(false);
+                  onNavigate(link.id);
+                }}
                 className="rounded px-3 py-2 text-sm font-medium text-[var(--dota-subtext)] hover:bg-[var(--dota-slot)] hover:text-[var(--dota-gold)]"
               >
                 {link.label}

@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { PROFILE } from "@/data/portfolio";
+import type { TerrainId } from "./TerrainBackdrop";
 
 interface CommandItem {
   id: string;
@@ -31,6 +32,7 @@ interface CommandPaletteProps {
   theme: "dark" | "light";
   onToggleTheme: () => void;
   onNotify: (message: string) => void;
+  onNavigate: (id: TerrainId) => void;
 }
 
 export function CommandPalette({
@@ -39,6 +41,7 @@ export function CommandPalette({
   theme,
   onToggleTheme,
   onNotify,
+  onNavigate,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -46,9 +49,9 @@ export function CommandPalette({
   const prefersReducedMotion = useReducedMotion();
 
   const commands = useMemo<CommandItem[]>(() => {
-    const goTo = (id: string) => {
+    const goTo = (id: TerrainId) => {
       onClose();
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      onNavigate(id);
     };
 
     return [
@@ -157,7 +160,7 @@ export function CommandPalette({
         },
       },
     ];
-  }, [onClose, onNotify, onToggleTheme, theme]);
+  }, [onClose, onNavigate, onNotify, onToggleTheme, theme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
