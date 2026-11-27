@@ -22,6 +22,7 @@ import {
   ABOUT_PARAGRAPHS,
   CERTIFICATIONS,
   EXPERIENCES,
+  HERO_ROLES,
   PROFILE,
   PROJECTS,
   SKILL_CATEGORIES,
@@ -200,6 +201,20 @@ export function SkillsSection() {
           title="Technical Skills"
           description="Technologies, frameworks, and methodologies I leverage to design and build systems."
         />
+
+        <Reveal className="mb-6 grid gap-3 sm:grid-cols-3">
+          {HERO_ROLES.map((item) => (
+            <div
+              key={item.role}
+              className="reborn-panel flex items-center justify-between rounded-lg px-4 py-3"
+            >
+              <span className="font-display text-xs font-semibold tracking-wider text-[var(--dota-gold)] uppercase">
+                {item.role}
+              </span>
+              <span className="font-mono text-xs text-[var(--dota-subtext)]">{item.focus}</span>
+            </div>
+          ))}
+        </Reveal>
 
         <StaggerGroup className="grid gap-6 sm:grid-cols-2">
           {SKILL_CATEGORIES.map((category) => (

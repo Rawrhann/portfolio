@@ -2,9 +2,20 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Award, Github, Linkedin, Mail, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  Code2,
+  Container,
+  Github,
+  Linkedin,
+  Mail,
+  Network,
+  ShieldAlert,
+  ShieldCheck,
+} from "lucide-react";
 import { useReducedMotion } from "motion/react";
-import { PROFILE } from "@/data/portfolio";
+import { HERO_ABILITIES, PROFILE, type HeroAbility } from "@/data/portfolio";
 import { Reveal } from "./MotionPrimitives";
 
 const ATTRIBUTES = [
@@ -34,9 +45,24 @@ const ATTRIBUTES = [
   },
 ];
 
+function AbilityIcon({ hotkey }: { hotkey: HeroAbility["hotkey"] }) {
+  const cls = "h-5 w-5";
+  switch (hotkey) {
+    case "Q":
+      return <Code2 className={cls} />;
+    case "W":
+      return <Network className={cls} />;
+    case "E":
+      return <ShieldAlert className={cls} />;
+    case "R":
+      return <Container className={cls} />;
+  }
+}
+
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
   const [roleIndex, setRoleIndex] = useState(0);
+  const [selectedAbility, setSelectedAbility] = useState<HeroAbility>(HERO_ABILITIES[0]);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -125,7 +151,7 @@ export function Hero() {
               {/* Reborn HUD Header */}
               <div className="flex items-center justify-between border-b border-[var(--dota-border)] bg-[var(--dota-void)]/80 px-4 py-2.5">
                 <span className="font-display text-xs font-semibold tracking-widest text-[var(--dota-gold)] uppercase">
-                  Engineer Profile
+                  Hero Profile
                 </span>
                 <span className="rounded border border-[var(--dota-crimson)]/60 bg-[var(--dota-crimson)]/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--dota-gold)]">
                   BS CpE · PUP
@@ -149,7 +175,7 @@ export function Hero() {
                       {PROFILE.name}
                     </p>
                     <p className="mt-0.5 font-mono text-xs text-[var(--dota-muted)]">
-                      Makati City, Philippines
+                      Core · Full-Stack &amp; Network Engineer
                     </p>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       <span className="inline-flex items-center gap-1 rounded border border-[var(--dota-border)] bg-[var(--dota-slot)] px-2 py-0.5 font-mono text-[11px] text-[var(--dota-arcane)]">
@@ -184,6 +210,59 @@ export function Hero() {
                       </div>
                     </div>
                   ))}
+                </div>
+
+                {/* Interactive Q/W/E/R Abilities Bar */}
+                <div className="mt-4 rounded border border-[var(--dota-border)] bg-[var(--dota-void)]/75 p-4">
+                  <div className="mb-2.5 flex items-center justify-between">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--dota-muted)]">
+                      Core Abilities
+                    </span>
+                    <span className="font-mono text-[10px] text-[var(--dota-gold)]">
+                      click to inspect
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-4 gap-2" role="group" aria-label="Core abilities">
+                    {HERO_ABILITIES.map((ability) => {
+                      const active = selectedAbility.hotkey === ability.hotkey;
+                      return (
+                        <button
+                          key={ability.hotkey}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => setSelectedAbility(ability)}
+                          className={`relative flex flex-col items-center justify-center rounded border py-2.5 transition-all ${
+                            active
+                              ? "border-[var(--dota-gold)] bg-[var(--dota-slot)] text-[var(--dota-gold)] shadow-sm"
+                              : "border-[var(--dota-border)] bg-[var(--dota-stone)] text-[var(--dota-subtext)] hover:border-[var(--dota-gold)]/50 hover:text-[var(--dota-text)]"
+                          }`}
+                        >
+                          <span className="absolute left-1.5 top-1 font-mono text-[10px] font-bold text-[var(--dota-muted)]">
+                            {ability.hotkey}
+                          </span>
+                          <AbilityIcon hotkey={ability.hotkey} />
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="mt-3 border-t border-[var(--dota-border)] pt-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-[var(--dota-gold)]">
+                        [{selectedAbility.hotkey}] {selectedAbility.name}
+                      </span>
+                      <span className="rounded bg-[var(--dota-slot)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--dota-arcane)]">
+                        {selectedAbility.kind}
+                      </span>
+                    </div>
+                    <p className="mt-1 font-mono text-[11px] text-[var(--dota-muted)]">
+                      {selectedAbility.stack}
+                    </p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--dota-subtext)]">
+                      {selectedAbility.description}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>

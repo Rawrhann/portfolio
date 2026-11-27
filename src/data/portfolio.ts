@@ -36,6 +36,55 @@ export interface CertificationItem {
   badge: string;
 }
 
+export interface HeroAbility {
+  hotkey: "Q" | "W" | "E" | "R";
+  name: string;
+  kind: "Active" | "Passive" | "Toggle" | "Ultimate";
+  stack: string;
+  description: string;
+}
+
+export const HERO_ABILITIES: HeroAbility[] = [
+  {
+    hotkey: "Q",
+    name: "Full-Stack Forge",
+    kind: "Active",
+    stack: "Laravel 12 · Next.js · React",
+    description:
+      "Architects end-to-end web apps, relational databases, RBAC auth systems, and responsive UIs.",
+  },
+  {
+    hotkey: "W",
+    name: "Network Ward",
+    kind: "Passive",
+    stack: "Cisco CCNA · Aruba Central",
+    description:
+      "Configures enterprise onboarding, subnetting, and multi-site wireless health monitoring.",
+  },
+  {
+    hotkey: "E",
+    name: "Cloud Sentinel",
+    kind: "Toggle",
+    stack: "AWS Security Hub · Qualys · XDR",
+    description:
+      "Triages XDR security alerts, remediates cloud vulnerabilities, and documents incident responses.",
+  },
+  {
+    hotkey: "R",
+    name: "Containerize & Ship",
+    kind: "Ultimate",
+    stack: "Docker · WSL · Playwright",
+    description:
+      "Packages reproducible dev environments and enforces regression-free releases with E2E tests.",
+  },
+];
+
+export const HERO_ROLES = [
+  { role: "Core / Builder", focus: "Full-Stack Web & APIs" },
+  { role: "Guardian", focus: "Enterprise Networking & Security" },
+  { role: "Tactician", focus: "Automated Testing & Containers" },
+];
+
 export const PROFILE = {
   name: "Marc Rohann M. Ching",
   shortName: "Marc Rohann Ching",
