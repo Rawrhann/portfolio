@@ -5,7 +5,7 @@ This workspace hosts the source code for Marc Rohann M. Ching's personal online 
 ## Core Principles
 1. **Content & Authenticity First**: Never invent projects, metrics, certifications, or experience. Use only verified details provided by the user or existing assets (such as `assets/resume.pdf`).
 2. **Performance & Accessibility**: Target Lighthouse 95+ across Performance, Accessibility, Best Practices, and SEO. Respect `prefers-reduced-motion`, maintain WCAG AA contrast, and use semantic HTML landmarks.
-3. **Clean Git Hygiene**: Work on feature branches for major changes, write clear commit messages, and never force-push to `main` without explicit user approval.
+3. **Clean Git Hygiene**: Work on feature branches for major changes, write clear commit messages, **commit and push to GitHub after every completed change**, and never force-push to `main` without explicit user approval.
 4. **Asset Safety**: Preserve `assets/resume.pdf` and `assets/images/profile.png` unless explicitly asked to replace them.
 
 ## Specialized Agent Roles (for Subagents / Swarms)

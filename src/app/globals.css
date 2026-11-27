@@ -1,56 +1,44 @@
 @import "tailwindcss";
 
 :root {
-  /* Catppuccin Mocha (Default Dark IDE Theme) */
-  --ctp-base: #1e1e2e;
-  --ctp-mantle: #181825;
-  --ctp-crust: #11111b;
-  --ctp-surface0: #313244;
-  --ctp-surface1: #45475a;
-  --ctp-surface2: #585b70;
-  --ctp-overlay0: #6c7086;
-  --ctp-overlay1: #7f849c;
-  --ctp-subtext0: #a6adc8;
-  --ctp-subtext1: #bac2de;
-  --ctp-text: #cdd6f4;
-  --ctp-mauve: #cba6f7;
-  --ctp-blue: #89b4fa;
-  --ctp-sapphire: #74c7ec;
-  --ctp-teal: #94e2d5;
-  --ctp-green: #a6e3a1;
-  --ctp-yellow: #f9e2af;
-  --ctp-peach: #fab387;
-  --ctp-red: #f38ba8;
+  /* Dota 2 Reborn HUD — Radiant & Dire / Gold & Ember (Default Dark) */
+  --dota-void: #0d1117;
+  --dota-stone: #131820;
+  --dota-slate: #1a212c;
+  --dota-slot: #222b38;
+  --dota-border: #2e3847;
+  --dota-bronze: #8c6d3f;
+  --dota-gold: #e5b869;
+  --dota-crimson: #c23c2a;
+  --dota-radiant: #4ade80;
+  --dota-arcane: #38bdf8;
+  --dota-text: #e6ebf2;
+  --dota-subtext: #b0bac9;
+  --dota-muted: #7d899b;
 }
 
-[data-theme="latte"] {
-  /* Catppuccin Latte (Accessible Light Theme) */
-  --ctp-base: #eff1f5;
-  --ctp-mantle: #e6e9ef;
-  --ctp-crust: #dce0e8;
-  --ctp-surface0: #ccd0da;
-  --ctp-surface1: #bcc0cc;
-  --ctp-surface2: #acb0be;
-  --ctp-overlay0: #9ca0b0;
-  --ctp-overlay1: #8c8fa1;
-  --ctp-subtext0: #5c5f77;
-  --ctp-subtext1: #4c4f69;
-  --ctp-text: #4c4f69;
-  --ctp-mauve: #8839ef;
-  --ctp-blue: #1e66f5;
-  --ctp-sapphire: #209fb5;
-  --ctp-teal: #179299;
-  --ctp-green: #40a02b;
-  --ctp-yellow: #df8e1d;
-  --ctp-peach: #fe640b;
-  --ctp-red: #d20f39;
+[data-theme="light"] {
+  /* Radiant Marble / Parchment (Optional Light Mode) */
+  --dota-void: #f3f1ec;
+  --dota-stone: #ffffff;
+  --dota-slate: #f8f6f1;
+  --dota-slot: #ebe7de;
+  --dota-border: #d6cfc2;
+  --dota-bronze: #9a7432;
+  --dota-gold: #b07d2b;
+  --dota-crimson: #b83220;
+  --dota-radiant: #16a34a;
+  --dota-arcane: #0284c7;
+  --dota-text: #1c222b;
+  --dota-subtext: #3d4756;
+  --dota-muted: #647082;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--ctp-base);
-    color: var(--ctp-text);
+    background-color: var(--dota-void);
+    color: var(--dota-text);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -60,8 +48,8 @@
   }
 
   body {
-    background-color: var(--ctp-base);
-    color: var(--ctp-text);
+    background-color: var(--dota-void);
+    color: var(--dota-text);
     font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
   }
@@ -72,16 +60,67 @@
   .font-mono {
     font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   }
+
+  .font-display {
+    font-family: var(--font-display), Georgia, serif;
+  }
 }
 
-.ide-grid-bg {
+.reborn-backdrop {
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--ctp-surface0) 35%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--ctp-surface0) 35%, transparent) 1px, transparent 1px);
-  background-size: 40px 40px;
+    radial-gradient(
+      ellipse 70% 45% at 20% 0%,
+      color-mix(in srgb, var(--dota-crimson) 14%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 60% 45% at 85% 10%,
+      color-mix(in srgb, var(--dota-gold) 10%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--dota-border) 28%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--dota-border) 28%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+.reborn-panel {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--dota-slate) 92%, transparent) 0%,
+    var(--dota-stone) 100%
+  );
+  border: 1px solid var(--dota-border);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--dota-gold) 18%, transparent),
+    0 12px 30px -12px rgba(0, 0, 0, 0.55);
+}
+
+.reborn-bevel-gold {
+  border: 1px solid color-mix(in srgb, var(--dota-gold) 55%, var(--dota-border));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--dota-gold) 28%, transparent),
+    0 8px 24px -10px rgba(0, 0, 0, 0.6);
+}
+
+.reborn-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--dota-gold),
+    color-mix(in srgb, var(--dota-bronze) 40%, transparent) 45%,
+    transparent 100%
+  );
 }
 
 *:focus-visible {
-  outline: 2px solid var(--ctp-mauve);
+  outline: 2px solid var(--dota-gold);
   outline-offset: 2px;
 }

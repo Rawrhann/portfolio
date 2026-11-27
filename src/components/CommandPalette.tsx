@@ -9,8 +9,8 @@ import {
   Linkedin,
   Moon,
   Search,
+  Sparkles,
   Sun,
-  Terminal,
   X,
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -20,7 +20,6 @@ interface CommandItem {
   id: string;
   label: string;
   hint: string;
-  group: "Navigate" | "Actions" | "External";
   keywords: string;
   icon: "nav" | "copy" | "resume" | "github" | "linkedin" | "theme";
   perform: () => void;
@@ -29,7 +28,7 @@ interface CommandItem {
 interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
-  theme: "mocha" | "latte";
+  theme: "dark" | "light";
   onToggleTheme: () => void;
   onNotify: (message: string) => void;
 }
@@ -49,8 +48,7 @@ export function CommandPalette({
   const commands = useMemo<CommandItem[]>(() => {
     const goTo = (id: string) => {
       onClose();
-      const el = document.getElementById(id);
-      el?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     };
 
     return [
@@ -58,7 +56,6 @@ export function CommandPalette({
         id: "nav-about",
         label: "Go to About",
         hint: "#about",
-        group: "Navigate",
         keywords: "about bio education pup",
         icon: "nav",
         perform: () => goTo("about"),
@@ -67,7 +64,6 @@ export function CommandPalette({
         id: "nav-experience",
         label: "Go to Experience",
         hint: "#experience",
-        group: "Navigate",
         keywords: "experience internship cliqueha goldilocks work",
         icon: "nav",
         perform: () => goTo("experience"),
@@ -76,7 +72,6 @@ export function CommandPalette({
         id: "nav-skills",
         label: "Go to Technical Skills",
         hint: "#skills",
-        group: "Navigate",
         keywords: "skills stack languages frameworks ccna docker",
         icon: "nav",
         perform: () => goTo("skills"),
@@ -85,7 +80,6 @@ export function CommandPalette({
         id: "nav-projects",
         label: "Go to Featured Projects",
         hint: "#projects",
-        group: "Navigate",
         keywords: "projects kanban dsa arduino portfolio",
         icon: "nav",
         perform: () => goTo("projects"),
@@ -94,7 +88,6 @@ export function CommandPalette({
         id: "nav-certifications",
         label: "Go to Certifications & Honors",
         hint: "#certifications",
-        group: "Navigate",
         keywords: "certifications ccna awards lister speaker",
         icon: "nav",
         perform: () => goTo("certifications"),
@@ -103,7 +96,6 @@ export function CommandPalette({
         id: "nav-contact",
         label: "Go to Contact",
         hint: "#contact",
-        group: "Navigate",
         keywords: "contact email message hire",
         icon: "nav",
         perform: () => goTo("contact"),
@@ -112,7 +104,6 @@ export function CommandPalette({
         id: "action-copy-email",
         label: "Copy Email Address",
         hint: PROFILE.email,
-        group: "Actions",
         keywords: "copy email mail contact",
         icon: "copy",
         perform: () => {
@@ -125,7 +116,6 @@ export function CommandPalette({
         id: "action-resume",
         label: "Open Resume (PDF)",
         hint: "resume.pdf",
-        group: "Actions",
         keywords: "resume cv pdf download",
         icon: "resume",
         perform: () => {
@@ -135,10 +125,9 @@ export function CommandPalette({
       },
       {
         id: "action-theme",
-        label: `Switch to ${theme === "mocha" ? "Catppuccin Latte (Light)" : "Catppuccin Mocha (Dark)"}`,
+        label: `Switch to ${theme === "dark" ? "Light Mode" : "Dark Reborn Mode"}`,
         hint: "theme",
-        group: "Actions",
-        keywords: "theme dark light mocha latte toggle",
+        keywords: "theme dark light toggle",
         icon: "theme",
         perform: () => {
           onToggleTheme();
@@ -149,7 +138,6 @@ export function CommandPalette({
         id: "ext-github",
         label: "Open GitHub Profile",
         hint: "@Rawrhann",
-        group: "External",
         keywords: "github repos code",
         icon: "github",
         perform: () => {
@@ -161,7 +149,6 @@ export function CommandPalette({
         id: "ext-linkedin",
         label: "Open LinkedIn Profile",
         hint: "in/marc-rohann-ching",
-        group: "External",
         keywords: "linkedin profile network",
         icon: "linkedin",
         perform: () => {
@@ -219,7 +206,7 @@ export function CommandPalette({
   }, [activeIndex, filtered, onClose, open]);
 
   const renderIcon = (type: CommandItem["icon"]) => {
-    const cls = "h-4 w-4 shrink-0 text-[var(--ctp-mauve)]";
+    const cls = "h-4 w-4 shrink-0 text-[var(--dota-gold)]";
     switch (type) {
       case "copy":
         return <Copy className={cls} />;
@@ -230,7 +217,7 @@ export function CommandPalette({
       case "linkedin":
         return <Linkedin className={cls} />;
       case "theme":
-        return theme === "mocha" ? <Sun className={cls} /> : <Moon className={cls} />;
+        return theme === "dark" ? <Sun className={cls} /> : <Moon className={cls} />;
       default:
         return <ArrowRight className={cls} />;
     }
@@ -242,12 +229,12 @@ export function CommandPalette({
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-label="Command palette"
+          aria-label="Quick search"
           initial={prefersReducedMotion ? undefined : { opacity: 0 }}
           animate={prefersReducedMotion ? undefined : { opacity: 1 }}
           exit={prefersReducedMotion ? undefined : { opacity: 0 }}
           transition={{ duration: 0.15 }}
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-[12vh] backdrop-blur-sm"
           onClick={onClose}
         >
           <motion.div
@@ -256,24 +243,24 @@ export function CommandPalette({
             exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.97, y: -8 }}
             transition={{ duration: 0.16 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl overflow-hidden rounded-xl border border-[var(--ctp-surface1)] bg-[var(--ctp-mantle)] shadow-2xl"
+            className="reborn-bevel-gold w-full max-w-xl overflow-hidden rounded-lg bg-[var(--dota-stone)]"
           >
-            <div className="flex items-center gap-3 border-b border-[var(--ctp-surface0)] px-4 py-3">
-              <Search className="h-4 w-4 text-[var(--ctp-subtext0)]" />
+            <div className="flex items-center gap-3 border-b border-[var(--dota-border)] px-4 py-3">
+              <Search className="h-4 w-4 text-[var(--dota-gold)]" />
               <input
                 ref={inputRef}
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Type a command or jump to section..."
+                placeholder="Search sections, resume, or actions..."
                 aria-label="Search commands"
-                className="w-full bg-transparent text-sm text-[var(--ctp-text)] placeholder:text-[var(--ctp-overlay1)] focus:outline-none"
+                className="w-full bg-transparent text-sm text-[var(--dota-text)] placeholder:text-[var(--dota-muted)] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close command palette"
-                className="rounded-md p-1 text-[var(--ctp-subtext0)] hover:bg-[var(--ctp-surface0)] hover:text-[var(--ctp-text)]"
+                aria-label="Close quick search"
+                className="rounded p-1 text-[var(--dota-muted)] hover:bg-[var(--dota-slot)] hover:text-[var(--dota-text)]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -281,8 +268,8 @@ export function CommandPalette({
 
             <div className="max-h-80 overflow-y-auto p-2">
               {filtered.length === 0 ? (
-                <div className="px-4 py-8 text-center font-mono text-xs text-[var(--ctp-subtext0)]">
-                  No matching commands for &ldquo;{query}&rdquo;
+                <div className="px-4 py-8 text-center font-mono text-xs text-[var(--dota-muted)]">
+                  No matching results for &ldquo;{query}&rdquo;
                 </div>
               ) : (
                 <ul className="space-y-1">
@@ -294,17 +281,17 @@ export function CommandPalette({
                           type="button"
                           onMouseEnter={() => setActiveIndex(idx)}
                           onClick={item.perform}
-                          className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${
+                          className={`flex w-full items-center justify-between rounded px-3 py-2.5 text-left text-sm transition-colors ${
                             isActive
-                              ? "bg-[var(--ctp-surface0)] text-[var(--ctp-text)]"
-                              : "text-[var(--ctp-subtext1)] hover:bg-[var(--ctp-surface0)]/60"
+                              ? "bg-[var(--dota-slot)] text-[var(--dota-gold)]"
+                              : "text-[var(--dota-subtext)] hover:bg-[var(--dota-slot)]/60"
                           }`}
                         >
                           <span className="flex items-center gap-3">
                             {renderIcon(item.icon)}
                             <span>{item.label}</span>
                           </span>
-                          <span className="font-mono text-xs text-[var(--ctp-subtext0)]">
+                          <span className="font-mono text-xs text-[var(--dota-muted)]">
                             {item.hint}
                           </span>
                         </button>
@@ -315,14 +302,12 @@ export function CommandPalette({
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-[var(--ctp-surface0)] bg-[var(--ctp-crust)] px-4 py-2 font-mono text-[11px] text-[var(--ctp-subtext0)]">
+            <div className="flex items-center justify-between border-t border-[var(--dota-border)] bg-[var(--dota-void)] px-4 py-2 font-mono text-[11px] text-[var(--dota-muted)]">
               <span className="flex items-center gap-1.5">
-                <Terminal className="h-3.5 w-3.5 text-[var(--ctp-green)]" />
-                <span>command-palette</span>
+                <Sparkles className="h-3.5 w-3.5 text-[var(--dota-gold)]" />
+                <span>quick-buy search</span>
               </span>
-              <span className="hidden sm:inline">
-                ↑↓ navigate · ↵ select · esc close
-              </span>
+              <span className="hidden sm:inline">↑↓ navigate · ↵ select · esc close</span>
             </div>
           </motion.div>
         </motion.div>
